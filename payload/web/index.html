@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>DS5Remap by ANANIAS47</title>
+<style>
+:root{--bg:#0f1420;--panel:#181f30;--panel2:#212a3f;--panel3:#2a3450;--line:#2f3a54;--line2:#3b4866;--text:#eef1f7;--muted:#97a2bb;--dim:#6d7891;
+  --accent:#6f9bff;--accent2:#8f7aff;--ok:#5fd3a6;--warn:#f5c26b;--bad:#e5484d;--r:16px;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.22);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{font-size:16px;line-height:1.45;padding:env(safe-area-inset-top) 0 calc(40px + env(safe-area-inset-bottom))}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:9px 15px;min-height:42px;cursor:pointer}
+button:hover{border-color:var(--line2);background:var(--panel3)}
+button.primary{background:linear-gradient(180deg,var(--accent),#5b86f0);border-color:transparent;color:#0b1120;font-weight:700}
+button.ghost{background:transparent}button.danger{color:#ff7a7a}
+button:disabled{opacity:.45;cursor:default}
+select{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:9px 12px;min-height:42px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+small{color:var(--muted)}h1,h2,h3{margin:0;line-height:1.25}[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:6;background:rgba(15,20,32,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.vip{font-size:.8rem;font-weight:400;color:var(--muted);-webkit-text-fill-color:var(--muted);margin-left:6px}
+.brand{font-weight:700;font-size:1.18rem;margin-right:auto;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+nav.tabs{display:flex;gap:4px}
+nav.tabs button{background:transparent;border-color:transparent;color:var(--muted)}
+nav.tabs button[aria-selected=true]{background:var(--panel2);border-color:var(--line);color:var(--text);font-weight:700}
+.now{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:18px 0}
+.now .nowtag{grid-column:1/-1;margin:-2px 0 2px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.art{width:64px;height:64px;border-radius:12px;background:var(--panel2);display:grid;place-items:center;overflow:hidden;font-weight:700;color:var(--muted);font-size:1.2rem}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+.now h1{font-size:1.15rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.now .sub{color:var(--muted);font-size:.92rem;margin-top:3px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px;border-bottom:1px solid var(--line)}
+.ch h3{font-size:1.05rem}.ch p{margin:3px 0 0;color:var(--muted);font-size:.92rem}
+.rows{display:grid;gap:1px;background:var(--line);border-radius:0 0 var(--r) var(--r);overflow:hidden}
+.card>.rows:first-child{border-radius:var(--r)}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;padding:12px 16px;min-height:56px;background:var(--panel);flex-wrap:wrap}
+.opt>.lbl{flex:1 1 200px;min-width:0}.opt .lbl small{display:block;font-size:.88rem;line-height:1.35;margin-top:2px}
+.opt>:not(.lbl){margin-left:auto}
+.body{padding:14px 16px 16px}.body p{margin:0 0 12px;color:var(--muted)}.body p:last-child{margin-bottom:0}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.status{color:var(--muted);font-size:.92rem;margin:0;min-height:1.4em}
+kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-size:.9em}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;position:relative;width:48px;height:28px;border-radius:999px;background:var(--panel3);border:1px solid var(--line);cursor:pointer;flex:none;transition:background .15s;margin:0}
+input[type=checkbox]::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#cdd5e6;transition:transform .15s}
+input[type=checkbox]:checked{background:linear-gradient(180deg,var(--accent),#5b86f0);border-color:transparent}
+input[type=checkbox]:checked::after{transform:translateX(20px);background:#fff}
+.ic{width:28px;height:28px;margin-right:10px;flex:none}.ic.sm{width:18px;height:18px;margin:0 5px 0 -2px;vertical-align:-4px}
+pre.log{white-space:pre-wrap;word-break:break-word;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:.8rem;max-height:50vh;overflow:auto;margin:12px 0 0}
+.kv .opt{min-height:44px;padding:9px 16px}.kv .v{font-variant-numeric:tabular-nums}.kv .v.ok{color:var(--ok)}.kv .v.bad{color:var(--bad)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--panel3);border:1px solid var(--line2);border-radius:12px;padding:10px 16px;opacity:0;pointer-events:none;transition:.2s;z-index:20;max-width:90vw}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+/* games */
+.games-head{display:flex;gap:12px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.games-head input{flex:1 1 260px;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:9px 12px;min-height:42px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px}
+.game{padding:10px;display:flex;flex-direction:column;gap:8px}
+.game.playing{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)}
+.game .art{width:100%;height:auto;aspect-ratio:1;font-size:2rem}
+.allic{display:grid;grid-template-columns:1fr 1fr;gap:12%;width:58%}.allic img{width:100%;height:auto;display:block}
+.game .art.all{background:linear-gradient(160deg,#2a3450,#3a2f6e);color:var(--text)}
+.game .name{font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
+.game .meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.85rem;min-height:26px;gap:6px}
+.game .meta span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.game button{width:100%}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;padding:2px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.badge.ok{color:var(--ok)}.badge.lay{color:var(--accent)}
+.pill{display:inline-flex;align-items:center;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:.9rem;color:var(--muted);white-space:nowrap}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 16px}.empty b{display:block;color:var(--text);margin-bottom:4px}
+.now{grid-template-columns:64px 1fr auto}.now .acts{display:flex;gap:8px;align-items:center}
+@media(max-width:600px){.games{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}.now{grid-template-columns:64px 1fr}.now .acts{grid-column:1/-1}.now .acts button{width:100%}}
+/* one after another */
+.seqmode{display:flex;gap:6px;margin:10px 2px 2px}.seqmode button{flex:1;min-height:38px;padding:6px 10px;font-size:.9rem}
+.seqmode button[aria-pressed=true]{background:rgba(111,155,255,.2);border-color:var(--accent);font-weight:700}
+.seqms{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 2px 0;color:var(--muted);font-size:.9rem}
+.seqnote{margin:6px 2px 0!important;font-size:.85rem}
+.seqms input{width:84px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:6px 8px;min-height:36px;color:var(--text)}
+.ordn{margin-left:auto;min-width:22px;height:22px;border-radius:50%;background:var(--accent);color:#0b1120;font-weight:700;font-size:.8rem;display:inline-grid;place-items:center}
+.seqtag{font-size:.72rem;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:0 7px;margin-right:2px;white-space:nowrap}
+/* layouts */
+.lays{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.lays button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:7px 13px;border-radius:999px}
+.lays button[aria-selected=true]{background:rgba(111,155,255,.2);border-color:var(--accent);font-weight:700}
+.lays button .star{color:var(--warn)}
+.lays button.add{border-style:dashed;color:var(--muted)}
+.layacts{margin-top:10px}
+.dsshort .dscombo{margin-left:auto}
+#dsComboBox .btns{margin-top:10px;margin-left:0}
+.navrow{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%}
+.navrow nav.tabs{min-width:0;overflow-x:auto;scrollbar-width:none}.navrow nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{white-space:nowrap}
+@media(max-width:480px){.navrow{width:100%}.navrow nav.tabs{flex:1}nav.tabs button{padding:8px 9px;font-size:.92rem}.langbtn{padding:5px 9px}}
+@media(max-width:380px){nav.tabs{gap:2px}nav.tabs button{padding:8px 7px;font-size:.88rem}.navrow{gap:4px}.langbtn{padding:5px 7px}}
+.langbtn{min-height:36px;padding:5px 11px;font-weight:700;letter-spacing:.03em}
+body[data-plat=ps4] [data-plat=ps5],body:not([data-plat=ps4]) [data-plat=ps4]{display:none!important}
+.copyrow{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.copyrow small{display:block;margin-bottom:6px}
+.mainsel{width:100%;min-height:38px;padding:6px 10px;font-size:.88rem}
+/* DualSense tab */
+.dsgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px;align-items:start}
+.dscard .ch{padding:16px 18px 6px}.dscard .ch p{margin:4px 0 0;color:var(--muted);font-size:.93rem}
+.dscard .body{padding:12px 18px 18px}
+.dscombo{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap}.dscombo .ic{margin:0;width:30px;height:30px}.dscombo i{font-style:normal;color:var(--muted)}
+.dslist{display:grid;gap:8px}
+.dsrow{display:grid;grid-template-columns:minmax(150px,1fr) 22px minmax(0,1.6fr);align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:6px 8px 6px 12px;cursor:pointer;min-height:52px;text-align:left;width:100%}
+.dsrow:hover{border-color:var(--line2);background:var(--panel3)}
+.dsrow.chg{border-color:var(--accent);box-shadow:inset 0 0 0 1px rgba(111,155,255,.3)}
+.dsrow.open{border-color:var(--accent2)}
+.dsrow .src{display:flex;align-items:center;font-weight:700}.dsrow .src .ic{width:32px;height:32px}
+.dsrow .arr{color:var(--dim);text-align:center}
+.dsrow .tgt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--muted);min-width:0}
+.dsrow .tgt .ic{width:28px;height:28px;margin:0}.dsrow .tgt b{color:var(--text)}
+.dsrow .tgt.off{color:var(--warn)}
+.dspick{display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:6px;padding:8px 0 4px}
+.dspick button{min-width:0;overflow-wrap:anywhere;display:flex;align-items:center;gap:6px;padding:6px 9px;min-height:44px;text-align:left;font-size:.9rem;line-height:1.2}
+.dspick button .ic{width:26px;height:26px;margin:0}
+.dspick button[aria-pressed=true]{background:rgba(111,155,255,.2);border-color:var(--accent)}
+.dspick button.wide{grid-column:1/-1;justify-content:center}
+.dsbox{grid-column:1/-1;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 10px 10px;margin:-2px 0 4px}
+.dsbar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;justify-content:flex-end;padding:12px 14px;margin-top:12px;background:rgba(24,31,48,.96);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.dsbar .status{margin-right:auto}
+@media(max-width:600px){.dsrow{grid-template-columns:minmax(120px,1fr) 16px minmax(0,1.3fr)}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap head">
+  <div class="brand">DS5Remap <small class="vip">by ANANIAS47</small> <small id="verIp" class="vip"></small></div>
+  <div class="navrow"><nav class="tabs" role="tablist" aria-label="Pages">
+    <button role="tab" aria-selected="true" data-tab="games">Games</button>
+    <button role="tab" aria-selected="false" data-tab="ds">Remap</button>
+    <button role="tab" aria-selected="false" data-tab="help">Settings</button>
+  </nav><button id="langBtn" class="ghost langbtn" title="Ελληνικά / English">ΕΛ</button></div>
+</div></header>
+
+<div class="wrap">
+  <section class="now" aria-live="polite">
+    <div class="nowtag" id="nowTag" hidden>Currently playing</div>
+    <div class="art" id="nowArt">–</div>
+    <div style="min-width:0"><h1 id="nowTitle">No game running</h1><div class="sub" id="nowSub">Layouts apply automatically when a game starts.</div></div>
+    <div class="acts"><button id="nowAction" class="primary" hidden></button></div>
+  </section>
+
+  <section id="tab-games" hidden>
+    <div class="games-head">
+      <input type="search" id="gsearch" placeholder="Search installed games" aria-label="Search installed games">
+      <span class="pill" id="gcount">…</span>
+    </div>
+    <div class="games" id="games"></div>
+  </section>
+
+  <section id="tab-ds">
+    <div class="dsgrid">
+      <section class="card dscard" id="dsStatusCard">
+        <div class="ch"><div><h3>DualSense remap</h3><p>Change what each DualSense button does, separately for every game.</p></div></div>
+        <div class="rows">
+          <div class="opt"><span class="lbl"><b id="dsState">…</b><small id="dsStateSub"></small></span><button id="dsPause" class="ghost"></button></div>
+          <div class="opt"><span class="lbl"><b>In-game shortcuts</b><small id="dsShortSum"></small></span><button id="dsGoShort" class="ghost">Change in Settings</button></div>
+        </div>
+      </section>
+      <section class="card dscard" id="dsGameCard">
+        <div class="ch"><div><h3>Which game</h3><p>Pick a game to give it its own button layouts. Games without one use <b>All games</b>, and if that is empty nothing changes.</p></div></div>
+        <div class="body"><div class="btns"><select id="dsProf" aria-label="Game to edit" style="flex:1 1 260px"></select></div>
+          <div class="lays" id="dsLays" role="tablist" aria-label="Layouts of this game"></div>
+          <div class="btns layacts"><button id="dsMain" class="primary">★ Make this the main layout</button><button id="dsRen" class="ghost">Rename</button><button id="dsDel" class="ghost danger">Delete layout</button></div>
+          <p class="status" id="dsLayNote" style="margin-top:8px"></p>
+          <div class="copyrow" id="dsCopyRow"><label for="dsCopySrc"><small>Copy buttons from another layout</small></label>
+            <div class="btns"><select id="dsCopySrc" aria-label="Layout to copy from" style="flex:1 1 220px"></select><button id="dsCopy" class="ghost">Copy here</button></div></div>
+          <p class="status" id="dsNow" style="margin-top:4px"></p></div>
+      </section>
+    </div>
+    <section class="card dscard" id="dsPlayCard" style="margin-top:16px">
+      <div class="ch"><div><h3>Players (co-op)</h3><p>Give each player their own layout of this game. Players are told apart by the PS user they play as, so each one needs their own user (or a guest) on the console.</p></div></div>
+      <div class="body"><label class="opt"><span class="lbl"><b>Layout per player</b><small>Off: everyone uses the main layout. On: each player gets the layout you pick below; anyone else plays with normal buttons.</small></span><input type="checkbox" id="dsPerOn"></label>
+        <div id="dsPlayers"></div>
+        <p class="status" id="dsPlayNote" style="margin-top:8px"></p></div>
+    </section>
+    <section class="card dscard" style="margin-top:16px">
+      <div class="ch"><div><h3>Buttons</h3><p>Tap a button to choose what it does. You can send it to one button, two buttons at once, or switch it off.</p></div></div>
+      <div class="body"><div class="btns" style="margin-bottom:12px"><button id="dsP1" class="ghost"></button><button id="dsP2" class="ghost">Swap bumpers and triggers</button><button id="dsP4" class="ghost"></button><button id="dsP5" class="ghost"></button><button id="dsP6" class="ghost"></button><button id="dsP7" class="ghost"></button><button id="dsP3" class="ghost danger">Reset all to normal</button></div>
+        <div id="dsList" class="dslist"></div></div>
+    </section>
+    <section class="card dscard" style="margin-top:16px">
+      <div class="ch"><div><h3>Sticks &amp; touchpad</h3></div></div>
+      <div class="rows">
+        <label class="opt"><span class="lbl"><b>Turn off the touchpad (touch and swipes)</b><small>The game no longer sees fingers on the touchpad. The touchpad <i>click</i> is a button: set <b>Touchpad click</b> to <b>Does nothing</b> above to switch it off too.</small></span><input type="checkbox" id="dsTO"></label>
+        <label class="opt"><span class="lbl"><b>Swap left and right stick</b></span><input type="checkbox" id="dsSS"></label>
+        <label class="opt"><span class="lbl"><b>Invert left stick up/down</b></span><input type="checkbox" id="dsIL"></label>
+        <label class="opt"><span class="lbl"><b>Invert right stick up/down</b></span><input type="checkbox" id="dsIR"></label>
+      </div>
+    </section>
+    <div class="dsbar"><span id="dsDirty" class="status"></span><button id="dsRevert" class="ghost" disabled>Undo changes</button><button id="dsSave" class="primary" disabled>Save layout</button></div>
+  </section>
+
+  <section id="tab-help" hidden>
+    <section class="card dscard" id="setMaster" style="margin-bottom:16px">
+      <div class="ch"><div><h3>DS5Remap on/off</h3><p>This must be on for DS5Remap to work. When it is off, your layouts and the in-game shortcuts do nothing and no game is touched.</p></div></div>
+      <div class="rows">
+        <label class="opt"><span class="lbl"><b>Turn remap on</b><small>Layouts apply when a game starts. After turning this on, restart the game once so it can attach.</small></span><input type="checkbox" id="dsOn"></label>
+      </div>
+    </section>
+    <section class="card dscard" style="margin-bottom:16px">
+      <div class="ch"><div><h3>Language</h3><p>Language of this page and of the PS5 messages. It is saved on the PS5.</p></div></div>
+      <div class="body"><div class="seqmode" role="radiogroup" aria-label="Language"><button data-lang="en" aria-pressed="true">English</button><button data-lang="el" aria-pressed="false">Ελληνικά</button></div></div>
+    </section>
+    <section class="card dscard" id="setShortcuts" style="margin-bottom:16px">
+      <div class="ch"><div><h3>Shortcuts</h3><p>Button combinations you hold in a game for about one second. The game does not see them while you hold them.</p></div></div>
+      <div class="rows">
+            <label class="opt"><span class="lbl"><b>Use controller shortcuts</b><small>When off, the button combinations below do nothing and you switch remap on or off only from this page. Remap itself stays on.</small></span><input type="checkbox" id="dsComboOn"></label>
+            <div class="opt dsshort"><span class="lbl"><b>Shortcut to switch remap on or off in a game</b><small>Hold these buttons together for about one second. A PS5 message confirms it. The game does not see these presses.</small></span><span class="dscombo" id="dsComboShow"></span><button id="dsComboEdit" class="ghost">Change</button></div>
+            <div class="opt dsshort"><span class="lbl"><b>Shortcut to switch to the next layout in a game</b><small>Hold these buttons together for about one second. The game's next layout becomes main, and a PS5 message shows its name. Needs two or more layouts.</small></span><span class="dscombo" id="dsCombo2Show"></span><button id="dsCombo2Edit" class="ghost">Change</button></div>
+            <div class="opt full" id="dsComboBox" hidden><div class="lbl" style="flex-basis:100%"><small id="dsComboWhat">Pick two or more buttons, then save.</small><div class="dspick" id="dsComboGrid"></div></div><div class="btns"><button class="primary" id="dsComboSave">Save shortcut</button><button class="ghost" id="dsComboCancel">Cancel</button></div></div>
+      </div>
+    </section>
+    <section class="card" id="setBackup" style="margin-bottom:16px">
+      <div class="ch"><div><h3>Backup &amp; restore</h3><p>Save all your layouts, main-layout choices, co-op players and shortcuts into one file, or load them back later or on another console.</p></div></div>
+      <div class="body"><div class="btns"><button id="bkDownload">Download backup</button><button id="bkRestore" class="ghost">Restore from file…</button><input id="bkFile" type="file" accept=".dsremap,.txt,text/plain" hidden></div></div>
+    </section>
+    <section class="card" style="margin-bottom:16px">
+      <div class="ch"><div><h3>How it works</h3></div></div>
+      <div class="body"><ol style="margin:0;padding-left:20px;color:var(--muted)">
+        <li data-plat="ps5">Send <b>ds5remap.elf</b> to your PS5 loader (port 9021) after the jailbreak. A PS5 message shows the version and the address to open.</li>
+        <li data-plat="ps5">On the PS5 itself, open the <b>DS5Remap</b> icon in <b>Media</b>.</li>
+        <li data-plat="ps4">Send <b>ds4remap.elf</b> to your PS4 ELF loader (port 9021) after nexHEN or GoldHEN. A PS4 message shows the version and the address to open.</li>
+        <li data-plat="ps4">The first time, DS5Remap installs its game plugin. Then start (or restart) your game.</li>
+        <li>Start a game. DS5Remap attaches to it about two seconds after it loads.</li>
+        <li>On <b>Games</b>, tap <b>Create layout</b> on a game, set up the buttons and press <b>Save layout</b>. It applies within a second.</li>
+        <li>Setting up another game the same way? Open it and use <b>Copy buttons from another layout</b>, then Save.</li>
+        <li>Want a second setup for the same game? On Remap press <b>+ New layout</b>. The <b>★ main</b> layout is the one used; switch it on Remap, with the drop-down on the game's card, or with the next-layout shortcut. It changes at once, even mid-game.</li>
+        <li id="helpL1"></li>
+        <li id="helpL2"></li>
+      </ol></div>
+    </section>
+    <section class="card" style="margin-bottom:16px" data-plat="ps4">
+      <div class="ch"><div><h3>Game plugin (nexHEN / GoldHEN)</h3><p>On PS4, a plugin loaded by nexHEN or GoldHEN applies your layouts inside the games. DS5Remap installs it by itself every time it starts.</p></div></div>
+      <div class="rows kv"><div class="opt"><span class="lbl" id="plugMsg">…</span><span class="v" id="plugState"></span></div></div>
+      <div class="body"><p>If layouts do nothing in games: make sure plugins are switched on in your HEN (nexHEN or GoldHEN settings), then restart the game.</p></div>
+    </section>
+    <section class="card" style="margin-bottom:16px" data-plat="ps5">
+      <div class="ch"><div><h3>Home screen icon</h3><p>An icon in the PS5's <b>Media</b> tab that opens this page in the PS5 browser. It is added automatically when DS5Remap starts. It only works while DS5Remap is running.</p></div></div>
+      <div class="rows kv"><div class="opt"><span class="lbl" id="tileMsg">…</span><span class="v" id="tileState"></span></div></div>
+      <div class="body"><div class="btns"><button id="tileBtn">Add the icon now</button></div></div>
+    </section>
+    <section class="card" style="margin-bottom:16px" data-plat="ps5">
+      <div class="ch"><div><h3>Game attach check</h3><p>Runs automatically about 8 seconds after a game starts. It only reads; nothing is changed in the game.</p></div></div>
+      <div id="bridgeOut" class="rows kv"></div>
+      <div class="body"><div class="btns"><button id="bridgeRun">Check the running game now</button></div></div>
+    </section>
+    <p class="status" style="text-align:center;margin:0 0 16px"><b id="aboutVer">DS5Remap by ANANIAS47</b><br><span>Based on PuckbridgePS5, Ghostcontrol and PoorDS4 (GPL-3.0).</span></p>
+    <section class="card">
+      <div class="ch"><div><h3>Troubleshooting log</h3><p>Include this when reporting a problem.</p></div></div>
+      <div class="body"><div class="btns"><button id="logLoad">Show log</button><button id="logPrev" class="ghost">Previous run</button><button id="logCopy" class="ghost">Copy</button></div><pre class="log" id="logOut" hidden></pre></div>
+    </section>
+  </section>
+</div>
+<div id="toast" role="status"></div>
+<script>
+/* button icons: inlined by gen_html.py from web/icons (CC0, see web/icons/LICENSE.txt) */
+const ICON=/*__ICONS__*/{};
+function ic(key,cls){const u=ICON[key];return u?`<img class="${cls||"ic"}" src="${u}" alt="" aria-hidden="true">`:""}
+/* ── language: English source strings, Greek from EL ── */
+const EL={"Games":"Παιχνίδια","Remap":"Διατάξεις","Settings":"Ρυθμίσεις","No game running":"Δεν τρέχει παιχνίδι","Layouts apply automatically when a game starts.":"Οι διατάξεις εφαρμόζονται αυτόματα όταν ξεκινά ένα παιχνίδι.","Edit this game's layouts":"Επεξεργασία διατάξεων του παιχνιδιού","Create layout for this game":"Νέα διάταξη για αυτό το παιχνίδι","Search installed games":"Αναζήτηση εγκατεστημένων παιχνιδιών","{0} installed":"{0} εγκατεστημένα","Playing":"Παίζει","{0} layouts":"{0} διατάξεις","Layout":"Διάταξη","Edit layouts":"Επεξεργασία","Create layout":"Νέα διάταξη","All games":"Όλα τα παιχνίδια","all games":"όλα τα παιχνίδια","Games without their own":"Όσα δεν έχουν δική τους","No installed games found":"Δεν βρέθηκαν εγκατεστημένα παιχνίδια","Games appear here once the PS5 has finished listing them.":"Τα παιχνίδια εμφανίζονται εδώ μόλις το PS5 ολοκληρώσει τη λίστα.","No matches":"Κανένα αποτέλεσμα","No installed game is called \"{0}\".":"Κανένα εγκατεστημένο παιχνίδι δεν λέγεται «{0}».","Main layout of {0}":"Κύρια διάταξη του {0}","★ Main: {0}":"★ Κύρια: {0}","“{0}” is now the main layout for {1}":"Η «{0}» είναι πλέον η κύρια διάταξη για το {1}","DualSense remap":"Αντιστοίχιση DualSense","Change what each DualSense button does, separately for every game.":"Άλλαξε τι κάνει κάθε κουμπί του DualSense, ξεχωριστά για κάθε παιχνίδι.","Turn remap on":"Ενεργοποίηση αντιστοίχισης","Layouts apply when a game starts. After turning this on, restart the game once so it can attach.":"Οι διατάξεις εφαρμόζονται όταν ξεκινά ένα παιχνίδι. Αφού την ενεργοποιήσεις, ξεκίνα ξανά το παιχνίδι μία φορά για να συνδεθεί.","In-game shortcuts":"Συντομεύσεις μέσα στο παιχνίδι","Change in Settings":"Αλλαγή στις Ρυθμίσεις","On/off: {0}  ·  Next layout: {1}":"On/off: {0}  ·  Επόμενη διάταξη: {1}","None":"Κανένα","Remap is off":"Η αντιστοίχιση είναι κλειστή","Turn it on above to use your layouts.":"Άνοιξέ τη παραπάνω για να χρησιμοποιήσεις τις διατάξεις σου.","Could not attach to {0}":"Δεν έγινε σύνδεση στο {0}","The game may use a pad library DS5Remap cannot hook. See Settings.":"Ίσως το παιχνίδι χρησιμοποιεί βιβλιοθήκη χειριστηρίου που το DS5Remap δεν μπορεί να «πιάσει». Δες τις Ρυθμίσεις.","Attaching to {0}…":"Σύνδεση στο {0}…","Waiting for the game to finish loading.":"Αναμονή να ολοκληρωθεί η φόρτωση του παιχνιδιού.","Paused with the shortcut":"Σε παύση από τη συντόμευση","Your DualSense works normally until you switch it back on.":"Το DualSense λειτουργεί κανονικά μέχρι να την ξανανοίξεις.","Ready":"Έτοιμο","Start a game and its layout applies automatically.":"Ξεκίνα ένα παιχνίδι και η διάταξή του εφαρμόζεται αυτόματα.","Active in {0}":"Ενεργή στο {0}","Using “{0}”, this game's main layout.":"Χρήση της «{0}», της κύριας διάταξης του παιχνιδιού.","Using “{0}” from All games.":"Χρήση της «{0}» από «Όλα τα παιχνίδια».","No layout for {0} yet":"Δεν υπάρχει ακόμα διάταξη για το {0}","Pick the game below and set it up.":"Διάλεξε το παιχνίδι παρακάτω και ρύθμισέ το.","Turn remap back on":"Άνοιξε ξανά την αντιστοίχιση","Switch remap off for now":"Κλείσε προσωρινά την αντιστοίχιση","Running now: {0}":"Τρέχει τώρα: {0}","No game running.":"Δεν τρέχει παιχνίδι.","Which game":"Ποιο παιχνίδι","Pick a game to give it its own button layouts. Games without one use <b>All games</b>, and if that is empty nothing changes.":"Διάλεξε παιχνίδι για να του δώσεις δικές του διατάξεις κουμπιών. Όσα δεν έχουν δική τους χρησιμοποιούν τα <b>Όλα τα παιχνίδια</b>, κι αν εκεί δεν υπάρχει τίποτα, δεν αλλάζει τίποτα.","Game to edit":"Παιχνίδι για επεξεργασία","Layouts of this game":"Διατάξεις του παιχνιδιού","★ Make this the main layout":"★ Κάν' την κύρια διάταξη","★ Main layout":"★ Κύρια διάταξη","Main layout":"Κύρια διάταξη","Rename":"Μετονομασία","Delete layout":"Διαγραφή διάταξης","+ New layout":"+ Νέα διάταξη","(new)":"(νέα)","Layout {0}":"Διάταξη {0}","Main: {0}. The main layout is the one used when a game has no layout of its own.":"Κύρια: {0}. Η κύρια διάταξη χρησιμοποιείται όταν ένα παιχνίδι δεν έχει δική του.","Main: {0}. The main layout is the one used when this game runs.":"Κύρια: {0}. Η κύρια διάταξη χρησιμοποιείται όταν τρέχει αυτό το παιχνίδι.","Add a second layout with + New layout, then pick which one is main.":"Πρόσθεσε δεύτερη διάταξη με το + Νέα διάταξη και διάλεξε ποια είναι η κύρια.","Save to create this layout.":"Πάτησε Αποθήκευση για να δημιουργηθεί η διάταξη.","Copy buttons from another layout":"Αντιγραφή κουμπιών από άλλη διάταξη","Layout to copy from":"Διάταξη για αντιγραφή","Copy here":"Αντιγραφή εδώ","No other layouts yet":"Δεν υπάρχουν ακόμα άλλες διατάξεις","Replace your unsaved changes with {0}?":"Να αντικατασταθούν οι μη αποθηκευμένες αλλαγές με τη {0};","Could not read that layout.":"Δεν ήταν δυνατή η ανάγνωση της διάταξης.","Copied from {0}. Press Save layout to keep it.":"Αντιγράφηκε από τη {0}. Πάτησε Αποθήκευση για να μείνει.","Discard unsaved changes?":"Να χαθούν οι μη αποθηκευμένες αλλαγές;","Discard unsaved changes for {0}?":"Να χαθούν οι μη αποθηκευμένες αλλαγές για τη {0};","This game already has {0} layouts.":"Το παιχνίδι έχει ήδη {0} διατάξεις.","Name for the new layout (starts fresh - use Copy buttons below to copy another)":"Όνομα της νέας διάταξης (ξεκινά καθαρή - με το Αντιγραφή κουμπιών πιο κάτω αντιγράφεις άλλη)","Set it up, then press Save layout":"Ρύθμισέ τη και πάτησε Αποθήκευση","Layout name":"Όνομα διάταξης","Press Save layout to keep the new name":"Πάτησε Αποθήκευση για να μείνει το νέο όνομα","Delete “{0}”?":"Διαγραφή της «{0}»;","There is no saved layout to delete.":"Δεν υπάρχει αποθηκευμένη διάταξη για διαγραφή.","Deleted":"Διαγράφηκε","“{0}” is now the main layout.":"Η «{0}» είναι πλέον η κύρια διάταξη.","“{0}” is now the main layout. Save your changes too.":"Η «{0}» είναι πλέον η κύρια διάταξη. Αποθήκευσε και τις αλλαγές σου.","Unsaved: {0}":"Μη αποθηκευμένο: {0}","Saved: {0}":"Αποθηκευμένο: {0}","Saved: {0} (not saved yet)":"{0} (δεν έχει αποθηκευτεί ακόμα)","Buttons":"Κουμπιά","Tap a button to choose what it does. You can send it to one button, two buttons at once, or switch it off.":"Πάτησε ένα κουμπί για να διαλέξεις τι κάνει. Μπορεί να πατά ένα κουμπί, πολλά μαζί ή τίποτα.","Swap":"Εναλλαγή","and":"και","Swap bumpers and triggers":"Εναλλαγή L1/R1 με L2/R2","Reset all to normal":"Επαναφορά όλων στα κανονικά","Normal":"Κανονικό","Does nothing":"Δεν κάνει τίποτα","one after another":"ένα-ένα","then":"μετά","How to press them":"Πώς πατιούνται","All together":"Όλα μαζί","One after another":"Ένα-ένα","Delay between presses":"Καθυστέρηση ανάμεσα","Minimum press time":"Ελάχιστος χρόνος πατήματος","The whole sequence plays even on a quick tap.":"Η σειρά παίζει ολόκληρη ακόμα και με γρήγορο πάτημα.","The buttons stay down at least {0} ms, even on a quick tap.":"Τα κουμπιά μένουν πατημένα τουλάχιστον {0} ms, ακόμα και με γρήγορο πάτημα.","Raise the minimum (e.g. 80) if the game misses a button on a quick tap.":"Ανέβασε τον ελάχιστο χρόνο (π.χ. 80) αν το παιχνίδι χάνει κουμπί σε γρήγορο πάτημα.","Both settings apply to the whole layout.":"Και οι δύο ρυθμίσεις ισχύουν για όλη τη διάταξη.","It applies to the whole layout.":"Ισχύει για όλη τη διάταξη.","Tap one button, or several to press them in this order (up to {0}).":"Πάτησε ένα κουμπί, ή πολλά για να πατιούνται με αυτή τη σειρά (έως {0}).","Tap one button, or several to press them together (for example L1 + L2).":"Πάτησε ένα κουμπί, ή πολλά για να πατιούνται μαζί (π.χ. L1 + L2).","Do nothing (switch off)":"Τίποτα (απενεργοποίηση)","Back to normal":"Πίσω στο κανονικό","Up to {0} buttons one after another.":"Έως {0} κουμπιά ένα-ένα.","Pick at most {0} buttons for one after another.":"Διάλεξε έως {0} κουμπιά για ένα-ένα.","Cross":"Χ","Circle":"Κύκλος","Square":"Τετράγωνο","Triangle":"Τρίγωνο","L3 (stick click)":"L3 (πάτημα stick)","R3 (stick click)":"R3 (πάτημα stick)","D-pad up":"D-pad πάνω","D-pad down":"D-pad κάτω","D-pad left":"D-pad αριστερά","D-pad right":"D-pad δεξιά","Create":"Create","Options":"Options","Touchpad click":"Κλικ touchpad","Sticks &amp; touchpad":"Sticks &amp; touchpad","Turn off the touchpad (touch and swipes)":"Απενεργοποίηση touchpad (αφή και σάρωση)","The game no longer sees fingers on the touchpad. The touchpad <i>click</i> is a button: set <b>Touchpad click</b> to <b>Does nothing</b> above to switch it off too.":"Το παιχνίδι δεν βλέπει πια δάχτυλα στο touchpad. Το <i>κλικ</i> του touchpad είναι κουμπί: βάλε <b>Κλικ touchpad</b> σε <b>Δεν κάνει τίποτα</b> παραπάνω για να κλείσει κι αυτό.","Swap left and right stick":"Εναλλαγή αριστερού και δεξιού stick","Invert left stick up/down":"Αντιστροφή πάνω/κάτω αριστερού stick","Invert right stick up/down":"Αντιστροφή πάνω/κάτω δεξιού stick","Undo changes":"Αναίρεση αλλαγών","Save layout":"Αποθήκευση","DualSense remap on. Restart the game once.":"Η αντιστοίχιση άνοιξε. Ξεκίνα ξανά το παιχνίδι μία φορά.","DualSense remap off":"Η αντιστοίχιση έκλεισε","Saved. Tap ★ to make it the main layout.":"Αποθηκεύτηκε. Πάτησε ★ για να γίνει κύρια διάταξη.","Saved. It applies within a second.":"Αποθηκεύτηκε. Εφαρμόζεται σε ένα δευτερόλεπτο.","Saved (not the main layout).":"Αποθηκεύτηκε (δεν είναι η κύρια διάταξη).","Shortcuts":"Συντομεύσεις","Button combinations you hold in a game for about one second. The game does not see them while you hold them.":"Συνδυασμοί κουμπιών που κρατάς μέσα στο παιχνίδι για περίπου ένα δευτερόλεπτο. Το παιχνίδι δεν τους βλέπει όσο τους κρατάς.","Shortcut to switch remap on or off in a game":"Συντόμευση για άνοιγμα/κλείσιμο της αντιστοίχισης","Hold these buttons together for about one second. A PS5 message confirms it. The game does not see these presses.":"Κράτα αυτά τα κουμπιά μαζί για περίπου ένα δευτερόλεπτο. Μήνυμα στο PS5 το επιβεβαιώνει. Το παιχνίδι δεν βλέπει αυτά τα πατήματα.","Shortcut to switch to the next layout in a game":"Συντόμευση για την επόμενη διάταξη","Hold these buttons together for about one second. The game's next layout becomes main, and a PS5 message shows its name. Needs two or more layouts.":"Κράτα αυτά τα κουμπιά μαζί για περίπου ένα δευτερόλεπτο. Η επόμενη διάταξη του παιχνιδιού γίνεται κύρια και μήνυμα στο PS5 δείχνει το όνομά της. Χρειάζονται δύο ή περισσότερες διατάξεις.","Change":"Αλλαγή","Pick two or more buttons, then save.":"Διάλεξε δύο ή περισσότερα κουμπιά και αποθήκευσε.","Save shortcut":"Αποθήκευση","Cancel":"Ακύρωση","Next-layout shortcut: pick two or more buttons, then save.":"Συντόμευση επόμενης διάταξης: διάλεξε δύο ή περισσότερα κουμπιά και αποθήκευσε.","On/off shortcut: pick two or more buttons, then save.":"Συντόμευση on/off: διάλεξε δύο ή περισσότερα κουμπιά και αποθήκευσε.","Pick at least two buttons.":"Διάλεξε τουλάχιστον δύο κουμπιά.","Shortcut saved":"Η συντόμευση αποθηκεύτηκε","Pick at least two buttons, different from the other shortcut.":"Διάλεξε τουλάχιστον δύο κουμπιά, διαφορετικά από την άλλη συντόμευση.","Language":"Γλώσσα","Language of this page and of the PS5 messages. It is saved on the PS5.":"Γλώσσα της σελίδας και των μηνυμάτων στο PS5. Αποθηκεύεται στο PS5.","How it works":"Πώς λειτουργεί","Send <b>ds5remap.elf</b> to your PS5 loader (port 9021) after the jailbreak. A PS5 message shows the version and the address to open.":"Στείλε το <b>ds5remap.elf</b> στον loader του PS5 (θύρα 9021) μετά το jailbreak. Μήνυμα στο PS5 δείχνει την έκδοση και τη διεύθυνση.","On the PS5 itself, open the <b>DS5Remap</b> icon in <b>Media</b>.":"Στο ίδιο το PS5, άνοιξε το εικονίδιο <b>DS5Remap</b> στα <b>Πολυμέσα (Media)</b>.","Start a game. DS5Remap attaches to it about two seconds after it loads.":"Ξεκίνα ένα παιχνίδι. Το DS5Remap συνδέεται περίπου δύο δευτερόλεπτα μετά τη φόρτωση.","On <b>Games</b>, tap <b>Create layout</b> on a game, set up the buttons and press <b>Save layout</b>. It applies within a second.":"Στα <b>Παιχνίδια</b>, πάτησε <b>Νέα διάταξη</b> σε ένα παιχνίδι, ρύθμισε τα κουμπιά και πάτησε <b>Αποθήκευση</b>. Εφαρμόζεται σε ένα δευτερόλεπτο.","Setting up another game the same way? Open it and use <b>Copy buttons from another layout</b>, then Save.":"Θες κι άλλο παιχνίδι με την ίδια ρύθμιση; Άνοιξέ το, χρησιμοποίησε <b>Αντιγραφή κουμπιών από άλλη διάταξη</b> και Αποθήκευση.","Want a second setup for the same game? On Remap press <b>+ New layout</b>. The <b>★ main</b> layout is the one used; switch it on Remap, with the drop-down on the game's card, or with the next-layout shortcut. It changes at once, even mid-game.":"Θες δεύτερη ρύθμιση για το ίδιο παιχνίδι; Στις Διατάξεις πάτησε <b>+ Νέα διάταξη</b>. Χρησιμοποιείται η <b>★ κύρια</b> διάταξη· την αλλάζεις στις Διατάξεις, από τη λίστα στην κάρτα του παιχνιδιού ή με τη συντόμευση επόμενης διάταξης. Αλλάζει αμέσως, ακόμα και μέσα στο παιχνίδι.","Hold {0} for about a second in a game to switch the remap off or on again.":"Κράτα {0} για περίπου ένα δευτερόλεπτο μέσα στο παιχνίδι για να κλείσει ή να ανοίξει η αντιστοίχιση.","Hold {0} for about a second in a game to switch to the game's next layout.":"Κράτα {0} για περίπου ένα δευτερόλεπτο μέσα στο παιχνίδι για την επόμενη διάταξη.","Home screen icon":"Εικονίδιο αρχικής οθόνης","An icon in the PS5's <b>Media</b> tab that opens this page in the PS5 browser. It is added automatically when DS5Remap starts. It only works while DS5Remap is running.":"Εικονίδιο στα <b>Πολυμέσα (Media)</b> του PS5 που ανοίγει αυτή τη σελίδα στον browser του PS5. Προστίθεται αυτόματα όταν ξεκινά το DS5Remap και λειτουργεί μόνο όσο το DS5Remap τρέχει.","Add the icon now":"Πρόσθεσε το εικονίδιο τώρα","Installed":"Εγκατεστημένο","Being added…":"Προστίθεται…","Not added":"Δεν προστέθηκε","Add it again":"Πρόσθεσέ το ξανά","Try again":"Δοκίμασε ξανά","Done":"Έγινε","Not tried yet.":"Δεν έχει δοκιμαστεί ακόμα.","The icon is on the home screen (Media).":"Το εικονίδιο είναι στην αρχική οθόνη (Πολυμέσα).","The icon is already on the home screen (Media).":"Το εικονίδιο υπάρχει ήδη στην αρχική οθόνη (Πολυμέσα).","Another app already uses {0}; nothing was changed.":"Άλλη εφαρμογή χρησιμοποιεί ήδη το {0}· δεν άλλαξε τίποτα.","The console's app installer is not available; nothing was changed.":"Ο εγκαταστάτης εφαρμογών της κονσόλας δεν είναι διαθέσιμος· δεν άλλαξε τίποτα.","No app installer found on this firmware; nothing was changed.":"Δεν βρέθηκε εγκαταστάτης εφαρμογών σε αυτό το firmware· δεν άλλαξε τίποτα.","App installer start failed ({0}); nothing was changed.":"Ο εγκαταστάτης δεν ξεκίνησε ({0})· δεν άλλαξε τίποτα.","Could not create the icon folder (errno {0}).":"Δεν δημιουργήθηκε ο φάκελος του εικονιδίου (errno {0}).","Could not write the icon files (errno {0}).":"Δεν γράφτηκαν τα αρχεία του εικονιδίου (errno {0}).","The console refused the icon ({0}). Files kept; you can retry.":"Η κονσόλα απέρριψε το εικονίδιο ({0}). Τα αρχεία έμειναν· μπορείς να ξαναδοκιμάσεις.","Icon added: Media -> DS5Remap.":"Το εικονίδιο προστέθηκε: Πολυμέσα -> DS5Remap.","Icon added: Media -> DS5Remap (system-wide installer used).":"Το εικονίδιο προστέθηκε: Πολυμέσα -> DS5Remap (με τον εγκαταστάτη συστήματος).","Game attach check":"Έλεγχος σύνδεσης με το παιχνίδι","Runs automatically about 8 seconds after a game starts. It only reads; nothing is changed in the game.":"Τρέχει αυτόματα περίπου 8 δευτερόλεπτα μετά την εκκίνηση του παιχνιδιού. Μόνο διαβάζει· δεν αλλάζει τίποτα στο παιχνίδι.","Check the running game now":"Έλεγχος τώρα","Checking the running game…":"Έλεγχος του παιχνιδιού…","Not checked yet":"Δεν έχει ελεγχθεί","Checking…":"Έλεγχος…","Game":"Παιχνίδι","none":"κανένα","Status":"Κατάσταση","Pad input hooks found":"Σημεία σύνδεσης χειριστηρίου","Kernel helper (kstuff remote calls)":"Βοηθός kernel (kstuff)","available":"διαθέσιμος","missing":"λείπει","unknown":"άγνωστο","Firmware":"Firmware","Note":"Σημείωση","Based on PuckbridgePS5, Ghostcontrol and PoorDS4 (GPL-3.0).":"Βασίζεται στα PuckbridgePS5, Ghostcontrol και PoorDS4 (GPL-3.0).","Troubleshooting log":"Αρχείο καταγραφής","Include this when reporting a problem.":"Στείλ' το όταν αναφέρεις πρόβλημα.","Show log":"Εμφάνιση","Previous run":"Προηγούμενη εκτέλεση","Copy":"Αντιγραφή","Copied":"Αντιγράφηκε","Select the text and copy it by hand":"Επίλεξε το κείμενο και αντέγραψέ το με το χέρι","Log is empty.":"Το αρχείο είναι κενό.","Game plugin (nexHEN / GoldHEN)":"Plugin παιχνιδιών (nexHEN / GoldHEN)","On PS4, a plugin loaded by nexHEN or GoldHEN applies your layouts inside the games. DS5Remap installs it by itself every time it starts.":"Στο PS4, ένα plugin που φορτώνει το nexHEN ή το GoldHEN εφαρμόζει τις διατάξεις μέσα στα παιχνίδια. Το DS5Remap το εγκαθιστά μόνο του κάθε φορά που ξεκινά.","If layouts do nothing in games: make sure plugins are switched on in your HEN (nexHEN or GoldHEN settings), then restart the game.":"Αν οι διατάξεις δεν κάνουν τίποτα στα παιχνίδια: βεβαιώσου ότι τα plugins είναι ενεργά στις ρυθμίσεις του HEN σου (nexHEN ή GoldHEN) και ξεκίνα ξανά το παιχνίδι.","Installed and listed in plugins.ini (nexHEN / GoldHEN).":"Εγκατεστημένο και δηλωμένο στο plugins.ini (nexHEN / GoldHEN).","The plugin file is missing. Start DS5Remap again to reinstall it.":"Λείπει το αρχείο του plugin. Ξεκίνα ξανά το DS5Remap για να εγκατασταθεί.","Not listed in plugins.ini yet. Start DS5Remap again to add it.":"Δεν είναι ακόμα στο plugins.ini. Ξεκίνα ξανά το DS5Remap για να προστεθεί.","Send <b>ds4remap.elf</b> to your PS4 ELF loader (port 9021) after nexHEN or GoldHEN. A PS4 message shows the version and the address to open.":"Στείλε το <b>ds4remap.elf</b> στον ELF loader του PS4 (θύρα 9021) μετά το nexHEN ή το GoldHEN. Μήνυμα στο PS4 δείχνει την έκδοση και τη διεύθυνση.","The first time, DS5Remap installs its game plugin. Then start (or restart) your game.":"Την πρώτη φορά, το DS5Remap εγκαθιστά το plugin του. Μετά ξεκίνα (ή ξεκίνα ξανά) το παιχνίδι.","Pages":"Σελίδες","Players (co-op)":"Παίκτες (co-op)","Give each player their own layout of this game. Players are told apart by the PS user they play as, so each one needs their own user (or a guest) on the console.":"Δώσε σε κάθε παίκτη δική του διάταξη για αυτό το παιχνίδι. Οι παίκτες ξεχωρίζουν από τον χρήστη PS με τον οποίο παίζουν, οπότε ο καθένας χρειάζεται δικό του χρήστη (ή επισκέπτη) στην κονσόλα.","Layout per player":"Διάταξη ανά παίκτη","Off: everyone uses the main layout. On: each player gets the layout you pick below; anyone else plays with normal buttons.":"Κλειστό: όλοι χρησιμοποιούν την κύρια διάταξη. Ανοιχτό: κάθε παίκτης παίρνει τη διάταξη που διαλέγεις παρακάτω· όποιος άλλος παίζει με κανονικά κουμπιά.","Signed out ({0})":"Αποσυνδεδεμένος ({0})","Nobody is signed in on the console right now.":"Κανείς δεν είναι συνδεδεμένος στην κονσόλα αυτή τη στιγμή.","Normal buttons":"Κανονικά κουμπιά","Layout of {0}":"Διάταξη του {0}","This game has no layouts yet: create one above first.":"Το παιχνίδι δεν έχει ακόμα διατάξεις: φτιάξε πρώτα μία παραπάνω.","In the game, the next-layout shortcut changes only the layout of the player who holds it (normal buttons, then each layout).":"Μέσα στο παιχνίδι, η συντόμευση επόμενης διάταξης αλλάζει μόνο τη διάταξη του παίκτη που την κρατά (κανονικά κουμπιά, μετά κάθε διάταξη).","Backup &amp; restore":"Αντίγραφο ασφαλείας & επαναφορά","Save all your layouts, main-layout choices, co-op players and shortcuts into one file, or load them back later or on another console.":"Αποθήκευσε όλες τις διατάξεις, τις κύριες διατάξεις, τους παίκτες co-op και τις συντομεύσεις σε ένα αρχείο, ή φόρτωσέ τα ξανά αργότερα ή σε άλλη κονσόλα.","Download backup":"Λήψη αντιγράφου","Restore from file…":"Επαναφορά από αρχείο…","Backup downloaded":"Το αντίγραφο κατέβηκε","Restore from this file? Your current layouts and settings will be replaced.":"Επαναφορά από αυτό το αρχείο; Οι τρέχουσες διατάξεις και ρυθμίσεις θα αντικατασταθούν.","Restored {0} layouts.":"Επαναφέρθηκαν {0} διατάξεις.","This is not a backup file.":"Αυτό δεν είναι αρχείο αντιγράφου.","no data":"χωρίς δεδομένα","Currently playing":"Παίζει τώρα","Use controller shortcuts":"Χρήση συντομεύσεων χειριστηρίου","When off, the button combinations below do nothing and you switch remap on or off only from this page. Remap itself stays on.":"Όταν είναι κλειστό, οι παρακάτω συνδυασμοί κουμπιών δεν κάνουν τίποτα και ανοίγεις/κλείνεις την αντιστοίχιση μόνο από αυτή τη σελίδα. Η ίδια η αντιστοίχιση παραμένει ανοιχτή.","DS5Remap on/off":"Ενεργοποίηση DS5Remap","This must be on for DS5Remap to work. When it is off, your layouts and the in-game shortcuts do nothing and no game is touched.":"Πρέπει να είναι ανοιχτό για να δουλέψει το DS5Remap. Όταν είναι κλειστό, οι διατάξεις και οι συντομεύσεις μέσα στο παιχνίδι δεν κάνουν τίποτα και κανένα παιχνίδι δεν πειράζεται."};
+let LANG="en";
+const fill=(s,a)=>s.replace(/\{(\d)\}/g,(m,i)=>a[i]!==undefined?a[i]:m);
+/* the PS4 build is called DS4Remap: the page and its texts say DS5Remap and are renamed on the fly */
+let APP="DS5Remap";
+/* on PS4 the controller is a DualShock 4, not a DualSense */
+const ctrl=s=>APP==="DS4Remap"?s.split("DualSense").join("DualShock 4"):s;
+const rb=x=>typeof x!=="string"?x:ctrl(APP==="DS5Remap"?x:x.split("DS5Remap").join(APP));
+function rebrandDom(){if(APP==="DS5Remap")return;document.title=rb(document.title);
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))if(n.nodeValue.includes("DS5Remap")||n.nodeValue.includes("DualSense"))n.nodeValue=rb(n.nodeValue)}
+function T(s,...a){return rb(fill(LANG==="el"&&EL[s]!==undefined?EL[s]:s,a))}
+/* messages from the PS5 (icon, errors): numbers and codes become {0},{1} to find them */
+function Tsrv(s){if(s&&APP!=="DS5Remap")s=s.split(APP).join("DS5Remap");return rb(Tsrv0(s))}
+function Tsrv0(s){if(LANG!=="el"||!s)return s;if(EL[s]!==undefined)return EL[s];const a=[];
+  const k=s.replace(/0x[0-9a-fA-F]+|[A-Z]{4}\d{5}|\d+/g,m=>{a.push(m);return "{"+(a.length-1)+"}"});return EL[k]!==undefined?fill(EL[k],a):s}
+const norm=h=>h.replace(/\s+/g," ").trim();
+/* filled in by the script itself (repainted after a language change), never by the static pass */
+const DYN=new Set(["plugMsg","plugState","dsP4","dsP5","dsP6","dsP7","nowTag","nowTitle","nowSub","nowAction","dsState","dsStateSub","dsPause","dsShortSum","dsMain","dsLayNote","dsNow","dsDirty","dsComboWhat","tileMsg","tileState","tileBtn","aboutVer","gcount","verIp","langBtn","dsP1","helpL1","helpL2","dsPlayNote"]);
+const DYNBOX="#dsPlayers,#dsList,#games,#dsLays,#dsCopySrc,#dsProf,#bridgeOut,#logOut,#toast,#dsComboGrid,#dsComboShow,#dsCombo2Show,#nowArt";
+function applyStatic(){
+  document.querySelectorAll("body *:not(script):not(style)").forEach(el=>{
+    if(el._en===undefined){if(DYN.has(el.id)||el.closest(DYNBOX))return;
+      const h=norm(el.innerHTML);if(EL[h]===undefined||el.querySelector("[id]"))return;el._en=h}
+    el.innerHTML=LANG==="el"?EL[el._en]:el._en});
+  document.querySelectorAll("[placeholder],[aria-label],[title]").forEach(el=>["placeholder","aria-label","title"].forEach(at=>{
+    if(!el.hasAttribute(at))return;const k="_en_"+at;if(el[k]===undefined){const v=el.getAttribute(at);if(EL[v]===undefined)return;el[k]=v}
+    el.setAttribute(at,LANG==="el"?EL[el[k]]:el[k])}));
+  document.documentElement.lang=LANG;
+  $("#langBtn").textContent=LANG==="el"?"EN":"ΕΛ";
+  $$("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));rebrandDom()}
+function repaintAll(){applyStatic();lastNow="";paintNow();gamesSig="";renderGames();
+  dsPresetLabels();
+  if(dsInit){dsRenderList();dsDirty();dsRenderProfs();dsPaintState();dsPaintCombo()}
+  if(!$("#tab-help").hidden){paintHelp();$("#bridgeOut")._html="";paintBridge()}
+  if(!$("#dsComboBox").hidden){$("#dsComboWhat").textContent=dsComboWhich===2?T("Next-layout shortcut: pick two or more buttons, then save."):T("On/off shortcut: pick two or more buttons, then save.");dsComboGrid()}}
+async function setLang(l,save){if(l!=="el")l="en";const ch=l!==LANG;LANG=l;
+  if(save){try{ds=JSON.parse(await api("/api/dsremap?lang="+l,{method:"POST"}))}catch(e){toast(e.message)}}
+  if(ch||save)repaintAll()}
+let status={}, games=[];
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+async function api(path,opt){const r=await fetch(path,opt);const t=await r.text();if(!r.ok)throw new Error(t);return t}
+async function refreshStatus(){try{status=JSON.parse(await api("/api/status"))}catch(e){}
+  document.body.dataset.plat=status.platform==="ps4"?"ps4":"ps5";
+  if(status.app&&status.app!==APP){APP=status.app;if(langReady)repaintAll()}}  /* boot: applyStatic() rebrands after it caches English keys */
+async function refreshGames(){try{games=JSON.parse(await api("/api/games"))}catch(e){games=[]}games.sort((a,b)=>a.name.localeCompare(b.name))}
+let lastNow="";
+function paintNow(){const k=status.title+"|"+status.title_name+"|"+status.ip+"|"+(ds.profiles||[]).join(",");if(k===lastNow)return;lastNow=k;
+  const t=status.title,n=status.title_name||t;
+  $("#nowArt").innerHTML=t?`<img src="/api/icon?id=${encodeURIComponent(t)}" alt="">`:"–";
+  const img=$("#nowArt img");if(img)img.onerror=()=>{$("#nowArt").textContent=(n||"?").slice(0,1)};
+  {const tag=$("#nowTag");tag.hidden=!t;tag.textContent=T("Currently playing")}
+  $("#nowTitle").textContent=t?n:T("No game running");
+  $("#nowSub").textContent=t?t:T("Layouts apply automatically when a game starts.");
+  const a=$("#nowAction");a.hidden=!t;if(t){const has=hasAny(t);a.textContent=has?T("Edit this game's layouts"):T("Create layout for this game");a.className=has?"":"primary"}
+  $("#verIp").textContent=[status.version,status.ip?status.ip+":8090":""].filter(Boolean).join(" · ");
+  $("#aboutVer").textContent=APP+" "+(status.version||"")+" by "+(status.author||"ANANIAS47")}
+let curTab="games";
+function showTab(t){curTab=t;$$("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
+  $("#tab-games").hidden=t!=="games";$("#tab-ds").hidden=t!=="ds";$("#tab-help").hidden=t!=="help";
+  try{localStorage.setItem("ds.tab",t)}catch(e){}
+  if(t==="help"){paintHelp();paintBridge()}else if(t==="ds"){dsOpenTab()}else{renderGames()}}
+$$("nav.tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+/* ── DualSense tab ── */
+const DSB=[["CROSS","Cross"],["CIRCLE","Circle"],["SQUARE","Square"],["TRIANGLE","Triangle"],["L1","L1"],["R1","R1"],["L2","L2"],["R2","R2"],["L3","L3 (stick click)"],["R3","R3 (stick click)"],["UP","D-pad up"],["DOWN","D-pad down"],["LEFT","D-pad left"],["RIGHT","D-pad right"],["SHARE","Create"],["OPTIONS","Options"],["TOUCHPAD","Touchpad click"]];
+const DSN=Object.fromEntries(DSB), dsIc=(k,c)=>ic(k==="SHARE"?"o_CREATE":"o_"+k,c);
+let dsComboWhich=1;
+let ds={on:true,paused:false,combo:"R3,R2,R1",combo2:"R1,OPTIONS",hook:0,why:"",profiles:[],active:{},names:{}}, dsEdit="default", dsBase="default", dsSlot=1, dsLayName="", dsMap={}, dsFlags={}, dsSaved="", dsOpen=null, dsInit=false, dsComboSel=[];
+const SLOTS=4, NEWMARK="\u0000new";
+const slotId=(b,n)=>n<=1?b:b+"-"+n;
+const slotsOf=b=>[1,2,3,4].filter(n=>(ds.profiles||[]).includes(slotId(b,n)));
+const hasAny=b=>slotsOf(b).length>0;
+const mainOf=b=>{const m=(ds.active||{})[b]||1,s=slotsOf(b);return s.includes(m)?m:(s.includes(1)?1:(s[0]||1))};
+const layName=(b,n)=>((ds.names||{})[slotId(b,n)])||T("Layout {0}",n);
+let dsSeq=new Set(), dsSeqMs=50, dsHoldMs=0;
+const SEQ_MAX=4, isSeq=k=>dsSeq.has(k)&&(dsMap[k]||[]).length>=2;
+const dsNormal=()=>{dsMap={};DSB.forEach(([k])=>dsMap[k]=[k]);dsFlags={SWAP_STICKS:0,INVERT_LY:0,INVERT_RY:0,TOUCH_OFF:0};dsSeq=new Set();dsSeqMs=50;dsHoldMs=0};
+function dsText(){let t=dsLayName?"#NAME="+dsLayName+"\n":"";DSB.forEach(([k])=>{const v=dsMap[k]||[];if(!(v.length===1&&v[0]===k))t+=k+"="+(v.length?v.join(isSeq(k)?">":"+"):"NONE")+"\n"});
+  if(DSB.some(([k])=>isSeq(k))&&dsSeqMs!==50)t+="SEQ_MS="+dsSeqMs+"\n";
+  if(dsHoldMs>0&&DSB.some(([k])=>(dsMap[k]||[]).length>=2))t+="HOLD_MS="+dsHoldMs+"\n";
+  Object.entries(dsFlags).forEach(([k,v])=>{if(v)t+=k+"=1\n"});return t}
+function dsParseText(t){dsNormal();dsLayName="";t.split("\n").forEach(l=>{if(l.startsWith("#NAME=")){dsLayName=l.slice(6).trim();return}const i=l.indexOf("=");if(i<1||l[0]==="#")return;const k=l.slice(0,i).trim().toUpperCase(),v=l.slice(i+1).trim().toUpperCase();
+  if(k in dsFlags)dsFlags[k]=v==="1"?1:0;else if(k==="SEQ_MS"){const n=parseInt(v,10);if(n>=10&&n<=1000)dsSeqMs=n}
+  else if(k==="HOLD_MS"){const n=parseInt(v,10);if(n>=0&&n<=1000)dsHoldMs=n}
+  else if(DSN[k]){dsMap[k]=v==="NONE"?[]:v.split(/[+>]/).filter(x=>DSN[x]);if(v.includes(">"))dsSeq.add(k)}})}
+const gameName=id=>{if(id==="default")return T("All games");
+  const g=games.find(g=>g.id===id);if(g&&g.name&&g.name!==id)return g.name;
+  if(ds.titles&&ds.titles[id])return ds.titles[id];
+  if(status.title===id&&status.title_name)return status.title_name;
+  return (g&&g.name)||id};
+const dsName=()=>gameName(dsBase)+" – "+(dsLayName||T("Layout {0}",dsSlot));
+function dsTargets(k){const v=dsMap[k]||[];if(v.length===1&&v[0]===k)return'<span>'+esc(T("Normal"))+'</span>';
+  if(!v.length)return"__off__";const sq=isSeq(k);
+  return (sq?'<span class="seqtag">'+esc(T("one after another"))+'</span>':"")+v.map(x=>dsIc(x)+`<b>${esc(T(DSN[x]))}</b>`).join(sq?'<span>'+esc(T("then"))+'</span>':'<span>+</span>')}
+function dsRenderList(){
+  const out=[];DSB.forEach(([k,n])=>{const v=dsMap[k]||[],norm=v.length===1&&v[0]===k,open=dsOpen===k;
+    const tg=dsTargets(k);
+    out.push(`<button class="dsrow${norm?"":" chg"}${open?" open":""}" data-k="${k}" aria-expanded="${open}"><span class="src">${dsIc(k)}${esc(T(n))}</span><span class="arr">→</span><span class="tgt${v.length?"":" off"}">${tg==="__off__"?esc(T("Does nothing")):tg}</span></button>`);
+    const sq=isSeq(k),mode=v.length>=2?`<div class="seqmode" role="radiogroup" aria-label="${esc(T("How to press them"))}">
+        <button data-mode="tog" aria-pressed="${!sq}">${esc(T("All together"))}</button><button data-mode="seq" aria-pressed="${sq}">${esc(T("One after another"))}</button></div>
+      ${sq?`<label class="seqms">${esc(T("Delay between presses"))} <input type="number" id="dsSeqMs" min="10" max="1000" step="10" value="${dsSeqMs}"> ms</label>`:""}
+      <label class="seqms">${esc(T("Minimum press time"))} <input type="number" id="dsHoldMs" min="0" max="1000" step="10" value="${dsHoldMs}"> ms</label>
+      <p class="status seqnote">${sq?esc(T("The whole sequence plays even on a quick tap."))+" ":""}${esc(dsHoldMs>0?T("The buttons stay down at least {0} ms, even on a quick tap.",dsHoldMs):T("Raise the minimum (e.g. 80) if the game misses a button on a quick tap."))} ${esc(sq?T("Both settings apply to the whole layout."):T("It applies to the whole layout."))}</p>`:"";
+    if(open)out.push(`<div class="dsbox"><p class="status" style="margin:6px 2px 0">${esc(sq?T("Tap one button, or several to press them in this order (up to {0}).",SEQ_MAX):T("Tap one button, or several to press them together (for example L1 + L2)."))}</p>${mode}<div class="dspick">${DSB.map(([t,tn])=>{const at=v.indexOf(t);return `<button data-t="${t}" aria-pressed="${at>=0}">${dsIc(t)}${esc(T(tn))}${sq&&at>=0?`<span class="ordn">${at+1}</span>`:""}</button>`}).join("")}
+      <button class="wide" data-t="__none" aria-pressed="${!v.length}">${esc(T("Do nothing (switch off)"))}</button><button class="wide" data-t="__norm">${esc(T("Back to normal"))}</button></div></div>`)});
+  $("#dsList").innerHTML=out.join("");
+  $$("#dsList .dsrow").forEach(b=>b.onclick=()=>{dsOpen=dsOpen===b.dataset.k?null:b.dataset.k;dsRenderList()});
+  $$("#dsList .dspick button").forEach(b=>b.onclick=()=>{const k=dsOpen,t=b.dataset.t;let v=dsMap[k]||[];
+    if(t==="__none"||t==="__norm"){v=t==="__none"?[]:[k];dsSeq.delete(k)}
+    else if(v.includes(t))v=v.filter(x=>x!==t);
+    else{if(isSeq(k)&&v.length>=SEQ_MAX){toast(T("Up to {0} buttons one after another.",SEQ_MAX));return}v=v.concat(t)}
+    dsMap[k]=v;dsRenderList();dsDirty()});
+  $$("#dsList .seqmode button").forEach(b=>b.onclick=()=>{const k=dsOpen,v=dsMap[k]||[];
+    if(b.dataset.mode==="seq"){if(v.length>SEQ_MAX){toast(T("Pick at most {0} buttons for one after another.",SEQ_MAX));return}dsSeq.add(k)}else dsSeq.delete(k);
+    dsRenderList();dsDirty()});
+  const hm=$("#dsHoldMs");if(hm)hm.onchange=()=>{let n=Math.round(+hm.value/10)*10;n=Math.min(1000,Math.max(0,n||0));hm.value=n;dsHoldMs=n;dsRenderList();dsDirty()};
+  const ms=$("#dsSeqMs");if(ms)ms.onchange=()=>{let n=Math.round(+ms.value/10)*10;n=Math.min(1000,Math.max(10,n||50));ms.value=n;dsSeqMs=n;dsRenderList();dsDirty()}}
+function dsDirty(){const d=dsText()!==dsSaved;$("#dsSave").disabled=!d;$("#dsRevert").disabled=!d||dsSaved===NEWMARK;
+  const exists=(ds.profiles||[]).includes(dsEdit);
+  $("#dsDirty").textContent=d?T("Unsaved: {0}",dsName()):(exists?T("Saved: {0}",dsName()):T("Saved: {0} (not saved yet)",dsName()));dsRenderLays()}
+function dsRenderLays(){
+  const s=slotsOf(dsBase),m=mainOf(dsBase),exists=s.includes(dsSlot);
+  const chips=s.map(n=>`<button role="tab" data-n="${n}" aria-selected="${n===dsSlot}">${n===m?'<span class="star" title="'+esc(T("Main layout"))+'">★</span>':""}${esc(n===dsSlot&&dsLayName?dsLayName:layName(dsBase,n))}</button>`);
+  if(!exists)chips.push(`<button role="tab" aria-selected="true">${esc(dsLayName||T("Layout {0}",dsSlot))} <small>${esc(T("(new)"))}</small></button>`);
+  if(s.length<SLOTS&&exists)chips.push('<button class="add" id="dsNew">'+esc(T("+ New layout"))+'</button>');
+  $("#dsLays").innerHTML=chips.join("");
+  $$("#dsLays button[data-n]").forEach(b=>b.onclick=()=>{const n=+b.dataset.n;if(n===dsSlot)return;if(dsText()!==dsSaved&&!confirm(T("Discard unsaved changes?")))return;dsLoad(dsBase,n)});
+  const nb=$("#dsNew");if(nb)nb.onclick=dsNewLayout;
+  dsRenderCopy();
+  const isMain=exists&&dsSlot===m;
+  $("#dsMain").hidden=!exists||s.length<2;$("#dsMain").disabled=isMain;$("#dsMain").textContent=isMain?T("★ Main layout"):T("★ Make this the main layout");
+  $("#dsDel").hidden=!exists;$("#dsRen").hidden=false;
+  $("#dsLayNote").textContent=s.length>1?(dsBase==="default"?T("Main: {0}. The main layout is the one used when a game has no layout of its own.",layName(dsBase,m)):T("Main: {0}. The main layout is the one used when this game runs.",layName(dsBase,m))):(exists?T("Add a second layout with + New layout, then pick which one is main."):T("Save to create this layout."))}
+/* every saved layout except the one being edited, for "Copy from" */
+function dsRenderCopy(){
+  const ids=(ds.profiles||[]).filter(id=>id!==dsEdit);
+  const label=id=>{const m=id.match(/^(.*)-([2-4])$/),b=m?m[1]:id,n=m?+m[2]:1;return gameName(b)+" \u2013 "+layName(b,n)};
+  const sorted=ids.map(id=>[id,label(id)]).sort((a,b)=>(a[0]===dsBase||a[0].startsWith(dsBase+"-")?-1:0)-(b[0]===dsBase||b[0].startsWith(dsBase+"-")?-1:0)||a[1].localeCompare(b[1]));
+  const sel=$("#dsCopySrc"),keep=sel.value;
+  sel.innerHTML=sorted.length?sorted.map(([i,t])=>`<option value="${esc(i)}">${esc(t)}</option>`).join(""):'<option value="">'+esc(T("No other layouts yet"))+'</option>';
+  if(sorted.some(x=>x[0]===keep))sel.value=keep;
+  $("#dsCopy").disabled=!sorted.length;sel.disabled=!sorted.length}
+$("#dsCopy").onclick=async()=>{const src=$("#dsCopySrc").value;if(!src)return;
+  const srcName=$("#dsCopySrc").selectedOptions[0].textContent;
+  if(dsText()!==dsSaved&&dsSaved!==NEWMARK&&!confirm(T("Replace your unsaved changes with {0}?",srcName)))return;
+  let t;try{t=await api("/api/dsremap/profile?id="+encodeURIComponent(src))}catch(e){toast(T("Could not read that layout."));return}
+  const keepName=dsLayName;dsParseText(t);dsLayName=keepName;dsPaintSticks();dsOpen=null;dsRenderList();dsDirty();
+  toast(T("Copied from {0}. Press Save layout to keep it.",srcName))};
+function dsNewLayout(){
+  if(dsText()!==dsSaved&&dsSaved!==NEWMARK&&!confirm(T("Discard unsaved changes?")))return;
+  const s=slotsOf(dsBase);const n=[1,2,3,4].find(x=>!s.includes(x));if(!n){toast(T("This game already has {0} layouts.",SLOTS));return}
+  const nm=prompt(T("Name for the new layout (starts fresh - use Copy buttons below to copy another)"),T("Layout {0}",n));if(nm===null)return;
+  dsSlot=n;dsEdit=slotId(dsBase,n);dsNormal();dsLayName=nm.replace(/[\u0000-\u001f"\\#]/g,"").trim().slice(0,32);dsSaved=NEWMARK;dsOpen=null;dsPaintSticks();dsRenderList();dsDirty();toast(T("Set it up, then press Save layout"))}
+function dsRenderProfs(){const sel=$("#dsProf"),v=dsBase;
+  const mark=b=>{const c=slotsOf(b).length;return c>1?"  ● "+T("{0} layouts",c):c?"  ●":""};
+  const o=[["default",T("All games")+mark("default")]];
+  games.forEach(g=>o.push([g.id,g.name+mark(g.id)]));
+  const bases=[...new Set((ds.profiles||[]).map(p=>p.replace(/-[2-4]$/,"")))];
+  bases.forEach(p=>{if(p!=="default"&&!games.some(g=>g.id===p))o.push([p,gameName(p)+mark(p)])});
+  sel.innerHTML=o.map(([i,t])=>`<option value="${esc(i)}">${esc(t)}</option>`).join("");sel.value=o.some(x=>x[0]===v)?v:"default"}
+const comboHtml=(s,cls)=>(s||"").split(",").filter(x=>DSN[x]).map(x=>dsIc(x,cls)).join('<i>+</i>')||esc(T("None"));
+function dsPresetLabels(){const swt=(a,b)=>esc(T("Swap"))+" "+esc(a)+" "+esc(T("and"))+" "+esc(b);
+  $("#dsP1").innerHTML=esc(T("Swap"))+" "+dsIc("CROSS","ic sm")+" "+esc(T("and"))+" "+dsIc("CIRCLE","ic sm");
+  $("#dsP4").innerHTML=swt("R1","L2");$("#dsP5").innerHTML=swt("R2","L2");$("#dsP6").innerHTML=swt("R1","L1");$("#dsP7").innerHTML=swt("R2","L1")}
+function dsPaintCombo(){$("#dsComboShow").innerHTML=comboHtml(ds.combo);$("#dsCombo2Show").innerHTML=comboHtml(ds.combo2);
+  const txt=s=>(s||"").split(",").filter(x=>DSN[x]).join(" + ");
+  $("#dsShortSum").textContent=T("On/off: {0}  \u00b7  Next layout: {1}",txt(ds.combo),txt(ds.combo2))}
+$("#dsGoShort").onclick=()=>{showTab("help");const c=$("#setShortcuts");scrollTo({top:Math.max(0,c.getBoundingClientRect().top+scrollY-$("header").offsetHeight-10)})};
+function dsPaintState(){
+  $("#dsOn").checked=!!ds.on;
+  $("#dsComboOn").checked=ds.comboon===undefined?true:!!ds.comboon;
+  const t=status.title,has=t&&(hasAny(t)||hasAny("default"));
+  let a,b="";
+  const gn=status.title_name||t;
+  if(!ds.on){a=T("Remap is off");b=T("Turn it on above to use your layouts.")}
+  else if(t&&ds.hook===3){a=T("Could not attach to {0}",gn);b=ds.why||T("The game may use a pad library DS5Remap cannot hook. See Settings.")}
+  else if(t&&ds.hook===1){a=T("Attaching to {0}\u2026",gn);b=T("Waiting for the game to finish loading.")}
+  else if(ds.paused){a=T("Paused with the shortcut");b=T("Your DualSense works normally until you switch it back on.")}
+  else if(!t){a=T("Ready");b=T("Start a game and its layout applies automatically.")}
+  else if(has){a=T("Active in {0}",gn);const own=hasAny(t),bb=own?t:"default";b=own?T("Using \u201c{0}\u201d, this game's main layout.",layName(bb,mainOf(bb))):T("Using \u201c{0}\u201d from All games.",layName(bb,mainOf(bb)))}
+  else{a=T("No layout for {0} yet",gn);b=T("Pick the game below and set it up.")}
+  $("#dsState").textContent=a;$("#dsStateSub").textContent=b;
+  const p=$("#dsPause");p.hidden=!ds.on;p.textContent=ds.paused?T("Turn remap back on"):T("Switch remap off for now");
+  $("#dsNow").textContent=t?T("Running now: {0}",gn):T("No game running.")}
+let langReady=false;
+async function dsFetch(){try{ds=JSON.parse(await api("/api/dsremap"))}catch(e){}
+  if(langReady&&(ds.lang==="el"?"el":"en")!==LANG){LANG=ds.lang==="el"?"el":"en";repaintAll()}}  /* changed on another device */
+/* load one layout: base = game id or "default", slot omitted = its main layout */
+async function dsLoad(base,slot){dsBase=base;dsSlot=slot||mainOf(base);dsEdit=slotId(base,dsSlot);dsOpen=null;
+  try{dsParseText(await api("/api/dsremap/profile?id="+encodeURIComponent(dsEdit)))}catch(e){dsNormal();dsLayName=""}
+  dsSaved=dsText();dsPaintSticks();dsRenderProfs();dsRenderList();dsDirty();dsLoadPlayers()}
+/* co-op: a layout per player (PS5) */
+let dsUsers=[],dsPl=null;
+async function dsLoadPlayers(){
+  try{dsUsers=JSON.parse(await api("/api/users"))}catch(e){dsUsers=[]}
+  try{dsPl=JSON.parse(await api("/api/dsremap/players?id="+encodeURIComponent(dsBase)))}catch(e){dsPl=null}
+  dsRenderPlayers()}
+function dsRenderPlayers(){const on=!!dsPl,box=$("#dsPlayers");$("#dsPerOn").checked=on;
+  if(!on){box.innerHTML="";$("#dsPlayNote").textContent="";return}
+  const s=slotsOf(dsBase),known=new Set(dsUsers.map(u=>u.id));
+  const rows=dsUsers.concat(Object.keys(dsPl).filter(id=>!known.has(id)).map(id=>({id,name:T("Signed out ({0})",id)})));
+  if(!rows.length){box.innerHTML=`<p class="status">${esc(T("Nobody is signed in on the console right now."))}</p>`}
+  else box.innerHTML=rows.map(u=>{const cur=dsPl[u.id]||0;
+    const opts=[`<option value="0"${cur===0?" selected":""}>${esc(T("Normal buttons"))}</option>`].concat(s.map(n=>`<option value="${n}"${cur===n?" selected":""}>${esc(layName(dsBase,n))}</option>`));
+    return `<div class="opt"><span class="lbl"><b>${esc(u.name)}</b></span><select data-u="${esc(u.id)}" aria-label="${esc(T("Layout of {0}",u.name))}" style="max-width:55%">${opts.join("")}</select></div>`}).join("");
+  $$("#dsPlayers select").forEach(sel=>sel.onchange=async()=>{dsPl[sel.dataset.u]=+sel.value;await dsSavePlayers()});
+  $("#dsPlayNote").textContent=(s.length?"":T("This game has no layouts yet: create one above first.")+" ")+T("In the game, the next-layout shortcut changes only the layout of the player who holds it (normal buttons, then each layout).")}
+async function dsSavePlayers(){const body=dsPl?"#ON\n"+Object.entries(dsPl).map(([k,v])=>k+"="+v).join("\n")+"\n":"OFF";
+  try{await api("/api/dsremap/players?id="+encodeURIComponent(dsBase),{method:"POST",body});toast(T("Saved. It applies within a second."))}catch(e){toast(Tsrv(e.message))}}
+$("#dsPerOn").onchange=async()=>{if($("#dsPerOn").checked){const m=slotsOf(dsBase).length?mainOf(dsBase):0;dsPl={};dsUsers.forEach(u=>dsPl[u.id]=m)}else dsPl=null;
+  await dsSavePlayers();dsRenderPlayers()}
+function dsPaintSticks(){$("#dsSS").checked=!!dsFlags.SWAP_STICKS;$("#dsIL").checked=!!dsFlags.INVERT_LY;$("#dsIR").checked=!!dsFlags.INVERT_RY;$("#dsTO").checked=!!dsFlags.TOUCH_OFF}
+async function dsOpenTab(){
+  if(!dsInit){dsInit=true;dsNormal();dsPresetLabels();dsRenderList()}
+  await dsFetch();dsPaintCombo();dsPaintState();dsRenderProfs();
+  const want=dsWant;dsWant=null;
+  if(want){$("#dsProf").dataset.loaded=1;await dsLoad(want);
+    const c=$("#dsGameCard"),hh=$("header").offsetHeight;scrollTo({top:Math.max(0,c.getBoundingClientRect().top+scrollY-hh-10)})}
+  else if(!$("#dsProf").dataset.loaded){$("#dsProf").dataset.loaded=1;const t=status.title;await dsLoad(t&&hasAny(t)?t:"default")}else{$("#dsProf").value=dsBase;dsDirty()}}
+let dsWant=null;
+/* open the editor for one game (from Games or the now-playing card) */
+async function editLayout(id){
+  if(dsInit&&dsText()!==dsSaved&&id!==dsBase&&!confirm(T("Discard unsaved changes for {0}?",dsName())))return;
+  dsWant=id;showTab("ds")}
+$("#dsOn").onchange=async()=>{try{ds=JSON.parse(await api("/api/dsremap?on="+($("#dsOn").checked?1:0),{method:"POST"}));toast($("#dsOn").checked?T("DualSense remap on. Restart the game once."):T("DualSense remap off"))}catch(e){toast(Tsrv(e.message))}dsPaintState()};
+$("#dsComboOn").onchange=async()=>{try{ds=JSON.parse(await api("/api/dsremap?comboon="+($("#dsComboOn").checked?1:0),{method:"POST"}))}catch(e){toast(Tsrv(e.message))}dsPaintState()};
+$("#dsPause").onclick=async()=>{try{ds=JSON.parse(await api("/api/dsremap?paused="+(ds.paused?0:1),{method:"POST"}))}catch(e){toast(e.message)}dsPaintState()};
+$("#dsProf").onchange=async()=>{if(dsText()!==dsSaved&&!confirm(T("Discard unsaved changes?"))){$("#dsProf").value=dsBase;return}await dsLoad($("#dsProf").value)};
+[["#dsSS","SWAP_STICKS"],["#dsIL","INVERT_LY"],["#dsIR","INVERT_RY"],["#dsTO","TOUCH_OFF"]].forEach(([s,k])=>$(s).onchange=()=>{dsFlags[k]=$(s).checked?1:0;dsDirty()});
+$("#dsSave").onclick=async()=>{const isNew=dsSaved===NEWMARK,others=slotsOf(dsBase).length;
+  try{await api("/api/dsremap/profile?id="+encodeURIComponent(dsEdit),{method:"POST",body:dsText()});dsSaved=dsText();await dsFetch();dsRenderProfs();dsDirty();dsPaintState();
+    toast(isNew&&others?T("Saved. Tap \u2605 to make it the main layout."):(dsSlot===mainOf(dsBase)?T("Saved. It applies within a second."):T("Saved (not the main layout).")))}catch(e){toast(Tsrv(e.message))}};
+$("#dsRevert").onclick=()=>dsLoad(dsBase,dsSlot);
+$("#dsMain").onclick=async()=>{try{await api("/api/dsremap/active?id="+encodeURIComponent(dsBase)+"&slot="+dsSlot,{method:"POST"});await dsFetch();dsRenderProfs();dsDirty();dsPaintState();
+  toast(dsText()!==dsSaved?T("\u201c{0}\u201d is now the main layout. Save your changes too.",layName(dsBase,dsSlot)):T("\u201c{0}\u201d is now the main layout.",layName(dsBase,dsSlot)))}catch(e){toast(Tsrv(e.message))}};
+$("#dsRen").onclick=()=>{const nm=prompt(T("Layout name"),dsLayName||T("Layout {0}",dsSlot));if(nm===null)return;dsLayName=nm.replace(/[\u0000-\u001f"\\#]/g,"").trim().slice(0,32);dsDirty();toast(T("Press Save layout to keep the new name"))};
+$("#dsDel").onclick=async()=>{if(!confirm(T("Delete \u201c{0}\u201d?",dsName())))return;try{await api("/api/dsremap/delete?id="+encodeURIComponent(dsEdit),{method:"POST"})}catch(e){toast(T("There is no saved layout to delete."))}await dsFetch();await dsLoad(dsBase);toast(T("Deleted"))};
+$("#dsP1").onclick=()=>{dsMap.CROSS=["CIRCLE"];dsMap.CIRCLE=["CROSS"];dsRenderList();dsDirty()};
+$("#dsP2").onclick=()=>{dsMap.L1=["L2"];dsMap.L2=["L1"];dsMap.R1=["R2"];dsMap.R2=["R1"];dsRenderList();dsDirty()};
+$("#dsP4").onclick=()=>{dsMap.R1=["L2"];dsMap.L2=["R1"];dsRenderList();dsDirty()};
+$("#dsP5").onclick=()=>{dsMap.R2=["L2"];dsMap.L2=["R2"];dsRenderList();dsDirty()};
+$("#dsP6").onclick=()=>{dsMap.R1=["L1"];dsMap.L1=["R1"];dsRenderList();dsDirty()};
+$("#dsP7").onclick=()=>{dsMap.R2=["L1"];dsMap.L1=["R2"];dsRenderList();dsDirty()};
+$("#dsP3").onclick=()=>{const n=dsLayName;dsNormal();dsLayName=n;dsPaintSticks();dsOpen=null;dsRenderList();dsDirty()};
+function dsComboGrid(){$("#dsComboGrid").innerHTML=DSB.map(([k,n])=>`<button data-t="${k}" aria-pressed="${dsComboSel.includes(k)}">${dsIc(k)}${esc(T(n))}</button>`).join("");
+  $$("#dsComboGrid button").forEach(b=>b.onclick=()=>{const k=b.dataset.t;dsComboSel=dsComboSel.includes(k)?dsComboSel.filter(x=>x!==k):dsComboSel.concat(k);dsComboGrid()})}
+function dsComboOpen(which){dsComboWhich=which;dsComboSel=(which===2?ds.combo2:ds.combo).split(",").filter(x=>DSN[x]);
+  $("#dsComboWhat").textContent=which===2?T("Next-layout shortcut: pick two or more buttons, then save."):T("On/off shortcut: pick two or more buttons, then save.");dsComboGrid();$("#dsComboBox").hidden=false}
+$("#dsComboEdit").onclick=()=>dsComboOpen(1);$("#dsCombo2Edit").onclick=()=>dsComboOpen(2);
+$("#dsComboCancel").onclick=()=>{$("#dsComboBox").hidden=true};
+$("#dsComboSave").onclick=async()=>{if(dsComboSel.length<2){toast(T("Pick at least two buttons."));return}
+  try{ds=JSON.parse(await api("/api/dsremap?"+(dsComboWhich===2?"combo2=":"combo=")+dsComboSel.join(","),{method:"POST"}));dsPaintCombo();$("#dsComboBox").hidden=true;toast(T("Shortcut saved"))}catch(e){toast(Tsrv(e.message))}};
+setInterval(async()=>{if(!$("#tab-ds").hidden&&dsInit){await refreshStatus();await dsFetch();dsPaintState();paintNow()}},2000);
+addEventListener("beforeunload",e=>{if(dsInit&&dsText()!==dsSaved){e.preventDefault();e.returnValue=""}});
+
+
+/* ── games ── */
+function art(g){return g&&g.icon?`<img src="/api/icon?id=${encodeURIComponent(g.id)}" alt="" loading="lazy">`:esc((g&&g.name||"?").trim().slice(0,1).toUpperCase())}
+let gamesSig="";
+/* redraw only when what the grid shows has changed (a full redraw reloads every cover and flickers) */
+function renderGames(){
+  const q=$("#gsearch").value.trim().toLowerCase();
+  const sig=JSON.stringify([LANG,q,games.map(g=>g.id+(g.icon?1:0)+g.name),ds.profiles,ds.active,ds.names,status.title]);
+  if(sig===gamesSig)return;gamesSig=sig;
+  const list=games.filter(g=>!q||g.name.toLowerCase().includes(q)||g.id.toLowerCase().includes(q));
+  $("#gcount").textContent=T("{0} installed",games.length);
+  const card=(id,name,artHtml,artCls,meta)=>{const s=slotsOf(id),has=s.length>0,playing=status.title===id,m=mainOf(id);
+    const sel=s.length>1?`<select class="mainsel" data-main="${esc(id)}" aria-label="${esc(T("Main layout of {0}",name))}">${s.map(n=>`<option value="${n}"${n===m?" selected":""}>${esc(T("★ Main: {0}",layName(id,n)))}</option>`).join("")}</select>`:"";
+    return `<div class="card game${playing?" playing":""}"><div class="art${artCls}">${artHtml}</div><div class="name">${esc(name)}</div>
+    <div class="meta"><span>${esc(meta)}</span>${playing?'<span class="badge ok">'+esc(T("Playing"))+'</span>':s.length>1?`<span class="badge lay">${esc(T("{0} layouts",s.length))}</span>`:has?'<span class="badge lay">'+esc(T("Layout"))+'</span>':""}</div>
+    ${sel}<button data-id="${esc(id)}" class="${has?"":"primary"}">${esc(has?T("Edit layouts"):T("Create layout"))}</button></div>`};
+  const all=!q||"all games".includes(q)||T("all games").includes(q)?card("default",T("All games"),'<span class="allic">'+["TRIANGLE","CIRCLE","SQUARE","CROSS"].map(k=>dsIc(k,"")).join("")+"</span>"," all",T("Games without their own")):"";
+  if(!games.length){$("#games").innerHTML=all+'<div class="empty"><b>'+esc(T("No installed games found"))+'</b>'+esc(T("Games appear here once the PS5 has finished listing them."))+'</div>'}
+  else $("#games").innerHTML=all+(list.map(g=>card(g.id,g.name,art(g),"",g.id)).join("")||`<div class="empty"><b>${esc(T("No matches"))}</b>${esc(T("No installed game is called \"{0}\".",q))}</div>`);
+  $$("#games .art img").forEach(i=>i.onerror=()=>{const g=games.find(x=>i.src.includes(encodeURIComponent(x.id)));i.parentNode.textContent=((g&&g.name)||"?").slice(0,1).toUpperCase()});
+  $$("#games button[data-id]").forEach(b=>b.onclick=()=>editLayout(b.dataset.id));
+  $$("#games select[data-main]").forEach(s=>s.onchange=async()=>{const id=s.dataset.main,n=+s.value;
+    try{await api("/api/dsremap/active?id="+encodeURIComponent(id)+"&slot="+n,{method:"POST"});await dsFetch();toast(T("\u201c{0}\u201d is now the main layout for {1}",layName(id,n),gameName(id)));renderGames()}catch(e){toast(Tsrv(e.message))}});
+}
+$("#gsearch").oninput=renderGames;
+$("#nowAction").onclick=()=>{if(status.title)editLayout(status.title)};
+/* ── home screen icon ── */
+async function paintTile(post){let t={};
+  try{t=JSON.parse(await api("/api/tile",post?{method:"POST"}:undefined))}catch(e){t={state:-1,msg:e.message}}
+  $("#tileMsg").textContent=Tsrv(t.msg||"");
+  const s=$("#tileState");s.textContent=t.installed?T("Installed"):t.state===1?T("Being added\u2026"):T("Not added");s.className="v "+(t.installed?"ok":t.state===1?"":"bad");
+  $("#tileBtn").textContent=t.installed?T("Add it again"):T("Try again");
+  if(post)toast(Tsrv(t.msg)||T("Done"))}
+$("#tileBtn").onclick=()=>paintTile(true);
+/* ── help ── */
+function paintPlugin(){const p=status.plugin;if(p===undefined||p<0)return;
+  $("#plugMsg").textContent=p===2?T("Installed and listed in plugins.ini (nexHEN / GoldHEN)."):p===1?T("The plugin file is missing. Start DS5Remap again to reinstall it."):T("Not listed in plugins.ini yet. Start DS5Remap again to add it.");
+  const s=$("#plugState");s.textContent=p===2?T("Installed"):T("Not added");s.className="v "+(p===2?"ok":"bad")}
+function paintHelp(){paintTile(false);dsPaintCombo();paintPlugin();
+  const hold=(key,c)=>{const p=esc(T(key)).split("{0}");return p[0]+comboHtml(c,"ic sm")+(p[1]||"")};
+  $("#helpL1").innerHTML=hold("Hold {0} for about a second in a game to switch the remap off or on again.",ds.combo);
+  $("#helpL2").innerHTML=hold("Hold {0} for about a second in a game to switch to the game's next layout.",ds.combo2)}
+async function paintBridge(){let b={};try{b=JSON.parse(await api("/api/bridge"))}catch(e){}
+  const row=(k,v,ok)=>`<div class="opt"><span class="lbl">${esc(T(k))}</span><span class="v ${ok===true?"ok":ok===false?"bad":""}">${esc(v)}</span></div>`;
+  const st=T(["Not checked yet","Checking\u2026","Checking\u2026","Done"][b.state]||"–");
+  const html=row("Game",b.title||T("none"),null)+row("Status",st,null)+
+    row("Pad input hooks found",b.read_hooks==null?"–":String(b.read_hooks),b.read_hooks>0)+
+    row("Kernel helper (kstuff remote calls)",T(b.remote_syscalls===1?"available":b.remote_syscalls===0?"missing":"unknown"),b.remote_syscalls===1)+
+    row("Firmware",b.fw||T("unknown"),null)+(b.reason?row("Note",b.reason,null):"");
+  const o=$("#bridgeOut");if(o._html!==html){o._html=html;o.innerHTML=html}}
+$("#bridgeRun").onclick=async()=>{try{await api("/api/bridge",{method:"POST"});toast(T("Checking the running game\u2026"))}catch(e){toast(Tsrv(e.message))}};
+setInterval(()=>{if(!$("#tab-help").hidden)paintBridge()},2000);
+async function showLog(prev){const o=$("#logOut");o.hidden=false;try{o.textContent=Tsrv(await api("/api/log"+(prev?"?prev=1":"")))}catch(e){o.textContent=e.message}o.scrollTop=o.scrollHeight}
+$("#logLoad").onclick=()=>showLog(false);$("#logPrev").onclick=()=>showLog(true);
+$("#logCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("#logOut").textContent);toast(T("Copied"))}catch(e){toast(T("Select the text and copy it by hand"))}};
+$("#bkDownload").onclick=async()=>{try{const t=await api("/api/backup");const d=new Date(),p=n=>String(n).padStart(2,"0");
+  const fn=APP+"-backup-"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+".dsremap";
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain"}));a.download=fn;a.click();URL.revokeObjectURL(a.href);
+  toast(T("Backup downloaded"))}catch(e){toast(Tsrv(e.message))}};
+$("#bkRestore").onclick=()=>$("#bkFile").click();
+$("#bkFile").onchange=async()=>{const f=$("#bkFile").files[0];if(!f)return;
+  if(!confirm(T("Restore from this file? Your current layouts and settings will be replaced.")))  {$("#bkFile").value="";return;}
+  try{const txt=await f.text();const r=await api("/api/restore",{method:"POST",body:txt});
+    const n=parseInt((r.split(" ")[1]||"0"),10);await refreshStatus();await dsFetch();repaintAll();
+    toast(T("Restored {0} layouts.",n))}catch(e){toast(Tsrv(e.message))}
+  $("#bkFile").value=""};
+
+/* ── start ── */
+setInterval(async()=>{if(curTab==="games"&&!(document.activeElement&&document.activeElement.matches("#games select,#gsearch"))){await refreshStatus();await dsFetch();paintNow();renderGames()}},4000);
+$("#langBtn").onclick=()=>setLang(LANG==="el"?"en":"el",true);
+$$("[data-lang]").forEach(b=>b.onclick=()=>setLang(b.dataset.lang,true));
+(async()=>{await refreshStatus();await refreshGames();await dsFetch();LANG=ds.lang==="el"?"el":"en";langReady=true;applyStatic();
+  dsPresetLabels();paintNow();
+  let t="games";try{t=localStorage.getItem("ds.tab")||"games"}catch(e){}
+  showTab(["games","ds","help"].includes(t)?t:"games")})();
+</script>
+</body>
+</html>

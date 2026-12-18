@@ -1,0 +1,7 @@
+*.elf
+*.o
+*.oelf
+.DS_Store
+ps4/plugin/build/
+ps4/plugin/build_nx/
+ps4/plugin/obj/
